@@ -52,13 +52,15 @@ public abstract class BaseTest {
                 if (headless) options.addArguments("--headless=new");
                 return new EdgeDriver(options);
             }
-            default -> {
+            case "chrome" -> {
                 ChromeOptions options = new ChromeOptions();
                 if (headless) options.addArguments("--headless=new");
                 options.addArguments("--disable-gpu", "--no-sandbox",
                         "--window-size=1920,1080");
                 return new ChromeDriver(options);
             }
+            default -> throw new IllegalArgumentException(
+                    "Unsupported browser: [" + browser + "]");
         }
     }
 
